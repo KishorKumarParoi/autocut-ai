@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  autocut-api:
+    build: .
+    container_name: autocut-ai-studio
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - AUTOCUT_ENVIRONMENT=production
+      - AUTOCUT_DEBUG=false
+    volumes:
+      - ./storage:/app/storage
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/v1/health"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
