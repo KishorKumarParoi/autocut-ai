@@ -189,3 +189,4 @@ class ThumbnailStudio:
 
         img.save(output_path, "PNG", quality=95)
         return output_path
+

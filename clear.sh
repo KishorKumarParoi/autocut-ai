@@ -27,3 +27,4 @@ rm -rf storage/temp/* storage/uploads/* storage/exports/* .pytest_cache
 find . -type d -name "__pycache__" -exec rm -rf {} + 2>/dev/null || true
 
 echo "✅ [AutoCut AI] System completely purged. $0.00 idle cost verified."
+

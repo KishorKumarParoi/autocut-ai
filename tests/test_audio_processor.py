@@ -19,3 +19,4 @@ def test_loudness_normalization(tmp_path):
     AudioProcessor.generate_synthetic_synthwave_bgm(bgm, duration_seconds=2.0)
     out = AudioProcessor.normalize_loudness(bgm, norm, target_lufs=-14.0)
     assert out.exists()
+

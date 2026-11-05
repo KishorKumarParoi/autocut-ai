@@ -255,3 +255,4 @@ class Compositor:
             subprocess.run(fb_cmd, capture_output=True, check=True)
 
         return output_video
+

@@ -35,3 +35,4 @@ def test_generate_vertical_thumbnail(tmp_path):
     assert out.exists()
     img = Image.open(out)
     assert img.size == (1080, 1920)
+

@@ -32,3 +32,4 @@ echo "📊 Dashboard: http://localhost:8000"
 echo "📖 Swagger API: http://localhost:8000/docs"
 
 exec ./.venv/bin/uvicorn autocut.api.app:app --host 0.0.0.0 --port 8000
+

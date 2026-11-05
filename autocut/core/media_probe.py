@@ -98,3 +98,4 @@ class MediaProbe:
             bitrate_kbps=bitrate if bitrate > 0 else None,
             is_vertical=is_vertical,
         )
+

@@ -64,6 +64,39 @@ def get_presets():
     return {p.value: preset.model_dump() for p, preset in PLATFORM_PRESETS.items()}
 
 
+class ViralScoreRequest(BaseModel):
+    title: Optional[str] = None
+    text: Optional[str] = None
+
+
+@app.post("/api/v1/viral-score")
+def compute_viral_score(req: ViralScoreRequest):
+    """Computes virality potential score and platform copy."""
+    from autocut.core.viral_analyzer import ViralAnalyzer
+    from autocut.core.transcriber import TranscriptionResult, TranscriptSegment, WordToken
+
+    content = f"{req.title or ''} {req.text or ''}".strip() or "Scaling Autonomous AI Systems with 50x Speed"
+    words_list = content.split()
+    words = [WordToken(word=w, start_ms=int(i * 400), end_ms=int((i + 1) * 400), confidence=0.99) for i, w in enumerate(words_list)]
+    seg = TranscriptSegment(id=0, text=content, start_seconds=0.0, end_seconds=max(1.0, len(words) * 0.4), words=words)
+    tr = TranscriptionResult(text=content, duration_seconds=max(1.0, len(words) * 0.4), segments=[seg], language="en")
+
+    clips = ViralAnalyzer.analyze(tr)
+    clip = clips[0]
+    return {
+        "virality_score": clip.virality_score,
+        "hook_title": clip.hook_title,
+        "thumbnail_hook_3_words": clip.thumbnail_hook_3_words,
+        "hook_reasoning": clip.hook_reasoning,
+        "platform_copy": {
+            "instagram_reels": clip.instagram_copy.model_dump(),
+            "youtube_shorts": clip.youtube_copy.model_dump(),
+            "linkedin": clip.linkedin_copy.model_dump(),
+            "x_twitter": clip.x_copy.model_dump(),
+        }
+    }
+
+
 @app.post("/api/v1/process")
 async def create_process_job(
     background_tasks: BackgroundTasks,
@@ -157,3 +190,4 @@ def download_file(job_id: str, filename: str):
 web_dir = Path(__file__).resolve().parent.parent.parent / "web"
 if web_dir.exists():
     app.mount("/", StaticFiles(directory=str(web_dir), html=True), name="web")
+

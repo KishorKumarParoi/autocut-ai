@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AutoCut AI — Enterprise Autonomous Multi-Platform AI Video Editor</title>
+  <title>AutoCut AI — Autonomous Multi-Platform AI Video Studio</title>
   <meta name="description" content="One-Click AI Video Transformation: Turn any video into viral Instagram Reels, YouTube Shorts, TikToks, LinkedIn & X videos with kinetic captions, smart ducking & retro thumbnails.">
 
   <!-- Favicon -->
@@ -12,7 +12,7 @@
   <!-- Google Fonts & Tailwind CDN -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Press+Start+2P&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
 
   <script>
@@ -22,6 +22,7 @@
           fontFamily: {
             sans: ['"Plus Jakarta Sans"', 'sans-serif'],
             mono: ['"JetBrains Mono"', 'monospace'],
+            retro: ['"Press Start 2P"', 'monospace'],
           },
           colors: {
             void: '#060a14',
@@ -58,6 +59,15 @@
       border-color: rgba(0, 229, 255, 0.35);
       box-shadow: 0 10px 30px rgba(0, 229, 255, 0.12);
     }
+    .neon-glow-cyan {
+      text-shadow: 0 0 10px rgba(0, 229, 255, 0.8), 0 0 20px rgba(0, 229, 255, 0.4);
+    }
+    .neon-glow-gold {
+      text-shadow: 0 0 10px rgba(251, 191, 36, 0.8), 0 0 20px rgba(251, 191, 36, 0.4);
+    }
+    .retro-border {
+      box-shadow: 0 0 15px rgba(0, 229, 255, 0.4), inset 0 0 15px rgba(255, 0, 127, 0.2);
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col font-sans selection:bg-cyan-500 selection:text-black">
@@ -82,8 +92,8 @@
         <a href="https://pptx.kishor.tech" target="_blank" class="hidden sm:inline-flex items-center gap-1 text-amber-300 hover:text-amber-200 transition font-bold">
           <span>💎 Pitch Deck ↗</span>
         </a>
-        <a href="/docs" target="_blank" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-white transition border border-white/10">
-          <span>API Docs</span>
+        <a href="/api/health" target="_blank" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-white transition border border-white/10">
+          <span>API Health</span>
         </a>
       </nav>
     </div>
@@ -102,7 +112,7 @@
         One Video In. <span class="bg-gradient-to-r from-cyan-400 via-amber-400 to-rose-400 bg-clip-text text-transparent">All Viral Platforms Out.</span>
       </h1>
       <p class="text-sm sm:text-base text-gray-300 leading-relaxed">
-        Upload any raw video or podcast. AutoCut automatically reframes to 9:16, generates dynamic CapCut karaoke captions, ducks background music, scores virality, and creates Vantage Retro thumbnails.
+        Upload any raw video or keynote. AutoCut automatically reframes to 9:16, generates dynamic CapCut karaoke captions, ducks background music, scores virality, and creates Vantage Retro thumbnails.
       </p>
     </div>
 
@@ -114,21 +124,44 @@
         
         <!-- Drag & Drop Card -->
         <div class="glass-card p-6 rounded-3xl border border-white/10">
-          <h2 class="text-lg font-bold text-white mb-2 flex items-center gap-2">
-            <span>📹</span> <span>Upload Source Video</span>
-          </h2>
-          <p class="text-xs text-gray-400 mb-4">Accepts MP4, MOV, MKV up to 4K resolution.</p>
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="text-lg font-bold text-white flex items-center gap-2">
+              <span>📹</span> <span>Source Video</span>
+            </h2>
+            <button id="sampleDemoBtn" class="text-[11px] font-mono px-3 py-1 rounded-lg bg-cyan-500/20 text-cyan-300 hover:bg-cyan-500/30 border border-cyan-500/40 transition font-bold flex items-center gap-1">
+              <span>🎬 Try Live Sample Video</span>
+            </button>
+          </div>
+          <p class="text-xs text-gray-400 mb-4">Accepts MP4, MOV, WebM or test instantly with demo video.</p>
 
-          <div id="dropZone" class="border-2 border-dashed border-white/20 hover:border-cyan-400/60 rounded-2xl p-8 text-center cursor-pointer transition bg-black/30 hover:bg-black/50 group">
+          <div id="dropZone" class="border-2 border-dashed border-white/20 hover:border-cyan-400/60 rounded-2xl p-6 text-center cursor-pointer transition bg-black/30 hover:bg-black/50 group">
             <input type="file" id="videoInput" accept="video/*" class="hidden">
-            <div class="text-4xl mb-3 group-hover:scale-110 transition-transform">🚀</div>
+            <div class="text-3xl mb-2 group-hover:scale-110 transition-transform">🚀</div>
             <div class="text-sm font-bold text-white mb-1">Click to browse or drop video here</div>
             <div id="fileInfo" class="text-xs text-gray-400 font-mono">MP4, MOV (Max 500MB)</div>
           </div>
 
+          <!-- Video Title / Context for Virality AI -->
+          <div class="mt-4">
+            <label class="text-xs font-mono font-bold text-gray-300 uppercase block mb-1.5">Video Title / Hook Keyword</label>
+            <input type="text" id="videoTopicInput" value="Scaling Autonomous AI Systems with 50x Speed" class="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-cyan-400 font-mono">
+          </div>
+
+          <!-- Audio & Retro Controls -->
+          <div class="mt-4 p-3 rounded-xl bg-purple-950/20 border border-purple-500/20">
+            <div class="flex items-center justify-between">
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" id="retroMusicCheck" checked class="accent-cyan-400">
+                <span class="text-xs font-bold text-white">🎵 80s Retro Synthwave Audio</span>
+              </label>
+              <span class="text-[10px] font-mono text-purple-300 bg-purple-500/20 px-2 py-0.5 rounded border border-purple-500/40">-18dB DUCKING</span>
+            </div>
+            <p class="text-[11px] text-gray-400 mt-1">Procedural synth chords automatically duck during vocal intervals.</p>
+          </div>
+
           <!-- Target Platforms -->
-          <div class="mt-6">
-            <label class="text-xs font-mono font-bold text-gray-300 uppercase block mb-3">Target Social Platforms</label>
+          <div class="mt-5">
+            <label class="text-xs font-mono font-bold text-gray-300 uppercase block mb-2.5">Target Social Platforms</label>
             <div class="grid grid-cols-2 gap-2 text-xs">
               <label class="flex items-center gap-2 p-2 rounded-xl bg-black/40 border border-white/10 cursor-pointer hover:border-cyan-400/40">
                 <input type="checkbox" name="platform" value="instagram_reels" checked class="accent-cyan-400">
@@ -188,6 +221,37 @@
             </div>
           </div>
 
+          <!-- Interactive Live Preview Player with Aspect Ratio Switcher -->
+          <div id="previewArea" class="hidden mb-6 p-4 rounded-2xl bg-black/60 border border-white/10">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-mono font-bold text-gray-300 flex items-center gap-1.5">
+                <span class="size-2 rounded-full bg-emerald-400 animate-ping"></span>
+                <span>REAL-TIME KARAOKE & REFRAME PREVIEW</span>
+              </span>
+              <div class="flex items-center gap-1.5 text-[11px] font-mono">
+                <button id="ratio916" class="px-2 py-0.5 rounded bg-cyan-500/20 border border-cyan-500/40 text-cyan-300 font-bold">9:16</button>
+                <button id="ratio11" class="px-2 py-0.5 rounded bg-white/10 border border-white/10 text-gray-400">1:1</button>
+                <button id="ratio169" class="px-2 py-0.5 rounded bg-white/10 border border-white/10 text-gray-400">16:9</button>
+              </div>
+            </div>
+
+            <!-- Canvas Container -->
+            <div class="relative w-full flex justify-center items-center bg-black rounded-xl overflow-hidden min-h-[320px] max-h-[460px]">
+              <video id="playerVideo" playsinline class="hidden"></video>
+              <canvas id="playerCanvas" class="max-h-[440px] max-w-full rounded-lg shadow-2xl object-contain"></canvas>
+            </div>
+
+            <!-- Video Player Controls -->
+            <div class="flex items-center justify-between mt-3 text-xs">
+              <button id="playPauseBtn" class="px-4 py-1.5 rounded-lg bg-cyan-500/20 border border-cyan-500/40 text-cyan-300 font-bold hover:bg-cyan-500/30 transition flex items-center gap-1">
+                <span>▶ Play / Pause</span>
+              </button>
+              <span id="audioDuckingBadge" class="text-[10px] font-mono text-purple-400 flex items-center gap-1">
+                <span>Sidechain Ducking: <strong id="duckingStatus">Active (-18dB)</strong></span>
+              </span>
+            </div>
+          </div>
+
           <!-- Virality & Hook Preview (Shown after completion) -->
           <div id="viralScoreBox" class="hidden p-4 rounded-2xl bg-black/40 border border-amber-500/30 mb-6">
             <div class="flex items-center justify-between mb-2">
@@ -195,15 +259,18 @@
                 <span class="text-xl">🔥</span>
                 <span class="font-bold text-sm text-white">Virality Potential Score</span>
               </div>
-              <span id="viralScoreValue" class="text-2xl font-black text-amber-400 font-mono">92/100</span>
+              <span id="viralScoreValue" class="text-2xl font-black text-amber-400 font-mono">94/100</span>
             </div>
             <div id="viralHookText" class="text-xs text-gray-300 font-medium">Hook: "Scaling Autonomous AI Systems with 50x Speed"</div>
           </div>
 
-          <!-- Multi-Platform Downloads Grid (Shown after completion) -->
+          <!-- Multi-Platform Downloads Grid -->
           <div id="downloadsArea" class="hidden">
-            <h3 class="text-xs font-mono font-bold text-gray-300 uppercase mb-3">Download Social Media Packages</h3>
-            <div id="downloadsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <h3 class="text-xs font-mono font-bold text-gray-300 uppercase mb-3 flex items-center justify-between">
+              <span>Ready for Export: All Social Formats</span>
+              <span class="text-cyan-400">6 Platforms Ready</span>
+            </h3>
+            <div id="downloadsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
               <!-- Dynamically populated by JS -->
             </div>
           </div>
@@ -215,18 +282,34 @@
             <h2 class="text-base font-bold text-white flex items-center gap-2">
               <span>🎨</span> <span>Generated Vantage Retro Thumbnails</span>
             </h2>
-            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30 font-bold">HIGH CTR</span>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30 font-bold">SYNTHWAVE 80s</span>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <div class="text-[11px] font-mono text-gray-400 mb-1">YouTube 16:9 Thumbnail</div>
-              <img id="thumb169" src="" class="w-full h-auto rounded-xl border border-white/10 shadow-lg">
+              <div class="flex items-center justify-between text-[11px] font-mono text-gray-400 mb-1.5">
+                <span>YouTube 16:9 Master</span>
+                <button id="downloadThumb169Btn" class="text-cyan-400 hover:text-cyan-300 font-bold">⬇️ Download PNG</button>
+              </div>
+              <canvas id="canvasThumb169" class="w-full h-auto rounded-xl border border-white/10 shadow-lg"></canvas>
             </div>
             <div>
-              <div class="text-[11px] font-mono text-gray-400 mb-1">Reels/Shorts 9:16 Thumbnail</div>
-              <img id="thumb916" src="" class="w-full h-auto rounded-xl border border-white/10 shadow-lg max-h-64 object-cover">
+              <div class="flex items-center justify-between text-[11px] font-mono text-gray-400 mb-1.5">
+                <span>Reels/Shorts 9:16 Vertical</span>
+                <button id="downloadThumb916Btn" class="text-cyan-400 hover:text-cyan-300 font-bold">⬇️ Download PNG</button>
+              </div>
+              <canvas id="canvasThumb916" class="w-full h-auto rounded-xl border border-white/10 shadow-lg max-h-64 object-contain"></canvas>
             </div>
+          </div>
+        </div>
+
+        <!-- Copy & Social Captions Drawer -->
+        <div id="socialCopyCard" class="hidden glass-card p-6 rounded-3xl border border-white/10">
+          <h2 class="text-base font-bold text-white mb-3 flex items-center gap-2">
+            <span>📋</span> <span>AI Social Media Copy & Hashtags</span>
+          </h2>
+          <div class="space-y-3 text-xs" id="socialCopyList">
+            <!-- Dynamically populated by JS -->
           </div>
         </div>
 
@@ -239,7 +322,7 @@
   <!-- Footer -->
   <footer class="border-t border-white/10 bg-black/80 py-6 text-center text-xs font-mono text-gray-500">
     <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div>&copy; 2026 AutoCut AI &bull; Created by Kishor Kumar Paroi &bull; High-Performance Video Engine</div>
+      <div>&copy; 2026 AutoCut AI &bull; Created by Kishor Kumar Paroi &bull; High-Performance Multi-Platform Video Engine</div>
       <div class="flex items-center gap-4">
         <a href="https://github.com/KishorKumarParoi" target="_blank" class="hover:text-white transition">GitHub</a>
         <a href="https://kishor.tech" target="_blank" class="hover:text-cyan-400 transition">kishor.tech</a>

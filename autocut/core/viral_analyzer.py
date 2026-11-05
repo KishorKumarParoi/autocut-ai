@@ -159,3 +159,4 @@ class ViralAnalyzer:
             return "ENTERPRISE AI RIGOR"
         else:
             return "THE 1% ARCHITECT"
+

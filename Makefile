@@ -28,3 +28,4 @@ docker-up:
 
 clean:
 	rm -rf storage/temp/* storage/uploads/* storage/exports/* .pytest_cache __pycache__
+

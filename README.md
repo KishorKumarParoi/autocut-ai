@@ -151,3 +151,4 @@ All core modules are verified through automated test suites covering:
 **Kishor Kumar Paroi**  
 *Principal AI Systems Architect & Founder @ KoomAI*  
 * [Portfolio](https://kishor.tech) · [Pitch Deck](https://pptx.kishor.tech) · [GitHub](https://github.com/KishorKumarParoi)
+

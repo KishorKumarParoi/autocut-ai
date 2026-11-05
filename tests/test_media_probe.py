@@ -38,3 +38,4 @@ def test_media_probe_inspect(sample_video):
     assert meta.duration_seconds >= 2.9
     assert meta.video_codec == "h264"
     assert meta.audio_codec == "aac"
+

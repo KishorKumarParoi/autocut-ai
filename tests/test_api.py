@@ -25,3 +25,4 @@ def test_presets_endpoint():
     assert "linkedin" in data
     assert data["instagram_reels"]["width"] == 1080
     assert data["instagram_reels"]["height"] == 1920
+

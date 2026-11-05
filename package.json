@@ -1,0 +1,21 @@
+{
+  "name": "autocut-ai",
+  "version": "2.4.0",
+  "description": "Autonomous Multi-Platform AI Video Editor with Kinetic Subtitles & Retro Thumbnails",
+  "private": true,
+  "scripts": {
+    "start": "npx serve ."
+  },
+  "keywords": [
+    "ai-video-editor",
+    "capcut-alternative",
+    "instagram-reels",
+    "youtube-shorts",
+    "kinetic-karaoke",
+    "synthwave",
+    "audio-ducking"
+  ],
+  "author": "Kishor Kumar Paroi <1703053@student.ruet.ac.bd>",
+  "license": "Apache-2.0"
+}
+

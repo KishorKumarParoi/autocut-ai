@@ -42,3 +42,4 @@ def test_crop_filter_16_9_to_square():
     filter_str = Reframer.generate_crop_filter(meta, preset, face_center_x_ratio=0.5)
     assert "scale=1080:1080" in filter_str
     assert "crop=1080:1080" in filter_str
+
